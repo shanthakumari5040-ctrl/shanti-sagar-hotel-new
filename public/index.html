@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shanti Sagar Hotel – Order Food Online</title>
+<meta name="theme-color" content="#7a1020">
+<link rel="manifest" href="/manifest.json">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-192.png">
+
+<style>
+:root{--m:#741326;--m2:#9b2036;--cr:#fffaf2;--cr2:#f4e8d7;--g:#d7b36a;--t:#281b1b;--muted:#786b67;--shadow:0 12px 34px #4a172018}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:linear-gradient(180deg,#fffaf2 0%,#fbf3e8 100%);color:var(--t)}
+button,input,textarea,select{font:inherit}
+a{color:var(--m)}
+header{position:sticky;top:0;z-index:10;background:rgba(91,10,25,.97);backdrop-filter:blur(14px);color:#fff;display:flex;align-items:center;gap:12px;padding:11px clamp(14px,4vw,42px);box-shadow:0 6px 24px #26040b30;border-bottom:1px solid #d7b36a55}
+.brand{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:850;letter-spacing:1px;font-size:.96rem}
+.brand img{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--g);box-shadow:0 0 0 3px #ffffff12}
+nav{margin-left:auto;display:flex;gap:8px;align-items:center}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;border-radius:24px;font-weight:650;font-size:.92rem;transition:.2s}
+nav a:hover,nav a.on{background:#ffffff20;color:#f6d994}
+.cartb{background:var(--g);color:#301b13!important;font-weight:800}
+main{max-width:1180px;margin:auto;padding:clamp(16px,3vw,34px)}
+.btn{background:linear-gradient(135deg,var(--m),var(--m2));color:#fff;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;font-weight:750;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 7px 18px #74132628;transition:transform .2s,box-shadow .2s}
+.btn:hover{background:linear-gradient(135deg,#5c0d1d,var(--m));transform:translateY(-2px);box-shadow:0 10px 24px #74132635}
+.btn:disabled{background:#aaa;box-shadow:none;cursor:not-allowed;transform:none}
+.btn.gold{background:linear-gradient(135deg,#f0d38d,#c69b4d);color:#321d13}
+.btn.sm{padding:9px 15px;font-size:.84rem}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 80% 15%,#c58d4c66 0%,transparent 35%),linear-gradient(125deg,#3d0712 0%,#741326 52%,#a52a3e 100%);color:#fff;border:1px solid #d7b36a88;border-radius:28px;padding:clamp(36px,7vw,78px) 24px;text-align:center;box-shadow:0 22px 55px #5b0a1928;animation:fade .6s}
+.hero:before,.hero:after{content:"";position:absolute;z-index:-1;border:1px solid #e8c98255;border-radius:50%;width:360px;height:360px;right:-110px;top:-210px}
+.hero:after{width:240px;height:240px;left:-100px;right:auto;top:auto;bottom:-160px}
+.hero img{width:86px;height:86px;object-fit:cover;border-radius:50%;border:3px solid var(--g);box-shadow:0 0 0 8px #ffffff12;margin-bottom:18px}
+.hero h1{margin:0 0 12px;font-family:Georgia,serif;font-size:clamp(2rem,6vw,3.6rem);letter-spacing:1.5px;text-shadow:0 4px 18px #0004}
+.hero p{max-width:590px;margin:0 auto 24px;opacity:.9;line-height:1.7;font-size:1.02rem}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{color:var(--m);margin:34px 0 14px;padding-bottom:10px;border-bottom:1px solid #d7b36a;display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:clamp(1.35rem,3vw,1.8rem)}
+.chips{display:flex;gap:9px;overflow-x:auto;padding:5px 0 12px;scrollbar-width:thin}
+.chip{white-space:nowrap;border:1px solid #d7b36a;background:#fffdf9;color:var(--m);border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:650;box-shadow:0 3px 10px #3d07120a;transition:.2s}
+.chip:hover{transform:translateY(-1px);background:#fff4dd}
+.chip.on{background:var(--m);border-color:var(--m);color:#fff;box-shadow:0 5px 14px #7413262a}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,245px),1fr));gap:18px}
+.card{background:#fff;border:1px solid #eee1d0;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .22s,box-shadow .22s;animation:fade .4s}
+.card:hover{transform:translateY(-5px);box-shadow:0 18px 38px #4a172022}
+.ph{height:180px;background:linear-gradient(135deg,#f5ead8,#ead7bb);display:flex;align-items:center;justify-content:center;font-size:3.4rem;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+.card:hover .ph img{transform:scale(1.04)}
+.cb{padding:16px;display:flex;flex-direction:column;gap:9px;flex:1}
+.cb h3{margin:0;font-family:Georgia,serif;font-size:1.12rem;color:#381d20}
+.cb p{margin:0;font-size:.9rem;color:var(--muted);line-height:1.5;flex:1;min-height:38px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.price{font-weight:850;color:var(--m);font-size:1.12rem}
+.muted{color:var(--muted);font-size:.88rem}
+.box{background:#fff;border:1px solid #eee1d0;border-radius:20px;padding:20px;box-shadow:var(--shadow);margin-bottom:16px}
+.ci{display:flex;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--cr2)}
+.ci:last-child{border:0}
+.ci .n{flex:1}
+.q{display:flex;align-items:center;gap:9px}
+.q button{width:34px;height:34px;border-radius:50%;border:1px solid var(--m);background:#fff;color:var(--m);font-size:1.1rem;cursor:pointer;font-weight:800}
+.q button:hover{background:var(--m);color:#fff}
+label{display:block;margin:12px 0 5px;font-weight:750;color:#49272a}
+input,textarea,select{width:100%;padding:12px 14px;border:1px solid #ddcdb6;border-radius:12px;background:#fffdf9;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--g);box-shadow:0 0 0 3px #d7b36a2b}
+.err{color:#9e1028;background:#fde8ea;padding:10px 14px;border-radius:12px;margin:8px 0}
+.ok{background:#e8f5eb;color:#1b5e20;padding:15px;border-radius:14px;border:1px solid #c4e5cc}
+.tot{font-size:1.22rem;font-weight:850;color:var(--m)}
+.spin{width:36px;height:36px;border:4px solid var(--cr2);border-top-color:var(--m);border-radius:50%;animation:s 1s linear infinite;margin:40px auto}
+@keyframes s{to{transform:rotate(360deg)}}
+footer{background:linear-gradient(120deg,#350610,#681021);color:#f8e8ca;margin-top:38px;padding:30px 14px;text-align:center;border-top:3px solid var(--g);line-height:1.9}
+footer a{color:var(--g)}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#251719;color:#fff;padding:12px 20px;border-radius:999px;z-index:20;box-shadow:0 8px 24px #0003;animation:fade .3s}
+iframe{width:100%;height:280px;border:0;border-radius:16px}
+.wa{position:fixed;right:18px;bottom:18px;background:#20bd62;color:#fff;width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.65rem;text-decoration:none;box-shadow:0 6px 20px #0003;z-index:9}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:700px){.two{grid-template-columns:1fr}.hide-sm{display:none}main{padding:16px}.hero{border-radius:20px}.ph{height:165px}.ci{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+
+<header>
+<a class="brand" href="#/">
+<img src="/icon-192.png" alt="Logo">
+<span>SHANTI SAGAR<br><small style="font-weight:normal;letter-spacing:2px">HOTEL</small></span>
+</a>
+<nav>
+<a href="#/" class="hide-sm">Home</a>
+<a href="#/menu">Our Menu</a>
+<a href="#/myorders">My Orders</a>
+<a href="#/cart" class="cartb">🛒 <span id="cc">0</span></a>
+</nav>
+</header>
+
+<main id="app"><div class="spin"></div></main>
+<footer id="foot"></footer>
+<a id="waf" class="wa" style="display:none" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+<script>
+const $=s=>document.querySelector(s),app=$('#app');
+let D=null,cart=JSON.parse(localStorage.getItem('ss_cart')||'{}'),cat=0,q='';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(+n).toLocaleString('en-IN',{maximumFractionDigits:2});
+const save=()=>{localStorage.setItem('ss_cart',JSON.stringify(cart));$('#cc').textContent=Object.values(cart).reduce((a,b)=>a+b,0)};
+const toast=m=>{const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.append(t);setTimeout(()=>t.remove(),1800)};
+const orderable=p=>p.available&&p.price>0,byId=id=>D.products.find(p=>p.id==id);
+
+function clean(){
+ for(const id in cart){
+  const p=byId(id);
+  if(!p||!orderable(p)||cart[id]<1)delete cart[id]
+ }
+ save()
+}
+
+const emojis=['🍚','🍗','🍛','🥞','🥘','🍲','🥟','🥤'];
+
+function card(p){
+ const ci=D.categories.findIndex(c=>c.id==p.category_id),ok=orderable(p);
+ return `<div class="card">
+ <div class="ph">${p.image?`<img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.parentNode.textContent='${emojis[ci%8]||'🍽️'}'">`:emojis[ci%8]||'🍽️'}</div>
+ <div class="cb">
+ <h3>${esc(p.name)}</h3>
+ <p>${esc(p.description)}</p>
+ <div class="row">
+ <span class="price">${p.price>0?inr(p.price):'<span class="muted">Price not set</span>'}</span>
+ <button class="btn sm" ${ok?'':'disabled'} onclick="add(${p.id})">${p.available?(p.price>0?'Add to Cart':'Unavailable'):'Not available'}</button>
+ </div>
+ </div></div>`
+}
+
+function add(id){
+ cart[id]=(cart[id]||0)+1;
+ save();
+ toast('Added to cart')
+}
+
+function chg(id,d){
+ cart[id]=(cart[id]||0)+d;
+ if(cart[id]<1)delete cart[id];
+ save();
+ route()
+}
+
+function chips(go){
+ return `<div class="chips">
+ <button class="chip ${!cat?'on':''}" onclick="setCat(0,${go})">All</button>
+ ${D.categories.map(c=>`<button class="chip ${cat==c.id?'on':''}" onclick="setCat(${c.id},${go})">${esc(c.name)}</button>`).join('')}
+ </div>`
+}
+
+function setCat(c,go){
+ cat=c;
+ if(go)location.hash='#/menu';
+ else route()
+}
+
+const S=()=>D.settings;
+
+const views={
+ home(){
+  const pop=D.products.filter(orderable).slice(0,6);
+  return `<section class="hero">
+  <img src="/icon-192.png" alt="Shanti Sagar Hotel logo">
+  <h1>SHANTI SAGAR HOTEL</h1>
+  <p>Good food. Warm hospitality. Freshly prepared favourites, made to bring everyone together. Explore our menu and order in just a few taps.</p>
+  <a class="btn gold" href="#/menu">Explore Our Menu&nbsp; →</a>
+  </section>
+  <h2>Discover Our Menu</h2>${chips(1)}
+  <h2>Popular Items</h2>
+  ${pop.length?`<div class="grid">${pop.map(card).join('')}</div>`:'<p class="muted">Menu prices are being updated by the hotel. Please check back soon.</p>'}
+  <h2>Contact Us</h2>
+  <div class="two">
+  <div class="box">
+  ${S().address?'📍 '+esc(S().address)+'<br>':''}
+  ${S().phone?'📞 <a href="tel:'+esc(S().phone)+'">'+esc(S().phone)+'</a><br>':''}
+  ${S().email?'✉️ '+esc(S().email)+'<br>':''}
+  ${S().hours?'🕒 '+esc(S().hours):''}
+  ${!S().address&&!S().phone?'<span class="muted">Contact details will appear here once the owner adds them in the dashboard.</span>':''}
+  </div>
+  <div>${/^https:\/\/www\.google\.com\/maps\/embed/.test(S().map_embed)?`<iframe loading="lazy" src="${esc(S().map_embed)}" title="Hotel location"></iframe>`:'<div class="box muted">Map location not configured yet.</div>'}</div>
+  </div>`
+ },
+
+ menu(){
+  const l=D.products.filter(p=>(!cat||p.category_id==cat)&&(!q||(p.name+p.description).toLowerCase().includes(q.toLowerCase())));
+  return `<h2>Our Menu</h2>
+  <input id="sq" placeholder="🔍 Search food..." value="${esc(q)}" oninput="q=this.value;clearTimeout(window.st);window.st=setTimeout(()=>{window.noscroll=1;route();window.noscroll=0;$('#sq').focus();$('#sq').setSelectionRange(q.length,q.length)},250)" style="margin-bottom:8px">
+  ${chips(0)}<br>
+  ${l.length?`<div class="grid">${l.map(card).join('')}</div>`:'<p>No food items found.</p>'}`
+ },
+
+ cart(){
+  clean();
+  const ids=Object.keys(cart);
+  if(!ids.length)return `<div class="box" style="text-align:center">
+  <h2 style="border:0">Your cart is empty</h2>
+  <p>Add something delicious from our menu.</p>
+  <a class="btn" href="#/menu">Browse Menu</a></div>`;
+
+  let n=0,t=0;
+  const rows=ids.map(id=>{
+   const p=byId(id),s=p.price*cart[id];
+   n+=cart[id];t+=s;
+   return `<div class="ci">
+   <div class="n"><b>${esc(p.name)}</b><br><span class="muted">${inr(p.price)} each</span></div>
+   <div class="q">
+   <button onclick="chg(${id},-1)">−</button>
+   <b>${cart[id]}</b>
+   <button onclick="chg(${id},1)">+</button>
+   </div>
+   <b style="min-width:70px;text-align:right">${inr(s)}</b>
+   <button class="btn sm" style="background:#999" onclick="chg(${id},-999)">✕</button>
+   </div>`
+  }).join('');
+
+  return `<h2>Your Cart</h2>
+  <div class="box">${rows}
+  <div class="row" style="margin-top:10px"><span>Total items: <b>${n}</b></span><span>Subtotal: ${inr(t)}</span></div>
+  <div class="row"><span class="tot">Grand Total</span><span class="tot">${inr(t)}</span></div>
+  </div>
+  <a class="btn" href="#/menu" style="background:#999">Add more</a>
+  <a class="btn" href="#/checkout">Order Now</a>`
+ },
+
+ checkout(){
+  clean();
+  const ids=Object.keys(cart);
+  if(!ids.length){location.hash='#/cart';return ''}
+  let t=0;
+  const rows=ids.map(id=>{
+   const p=byId(id);t+=p.price*cart[id];
+   return `<div class="row"><span>${esc(p.name)} × ${cart[id]}</span><b>${inr(p.price*cart[id])}</b></div>`
+  }).join('');
+
+  const key=sessionStorage.ss_key||(sessionStorage.ss_key=crypto.randomUUID());
+
+  return `<h2>Checkout</h2>
+  <div class="two">
+  <form class="box" id="cf" onsubmit="place(event)">
+  <label>Full Name *</label>
+  <input name="name" required minlength="2" maxlength="80" autocomplete="name">
+
+  <label>Mobile Number *</label>
+  <input name="phone" type="tel" inputmode="numeric" required pattern="[0-9+\\s-]{10,14}" placeholder="10-digit mobile" autocomplete="tel">
+
+  <label>Full Delivery Address *</label>
+  <textarea name="address" rows="3" required minlength="10" maxlength="500" autocomplete="street-address"></textarea>
+
+  <label>Order Instructions (optional)</label>
+  <textarea name="notes" rows="2" maxlength="300"></textarea>
+
+  <label>Payment Method</label>
+  <select name="payment"><option value="COD">Cash on Delivery (COD)</option></select>
+  <p class="muted">Online payment is not enabled for this hotel.</p>
+
+  <div id="fe"></div>
+  <button class="btn" id="pb" style="width:100%">Place Order – ${inr(t)}</button>
+  </form>
+
+  <div class="box">
+  <h3 style="margin-top:0">Order Summary</h3>
+  ${rows}<hr>
+  <div class="row"><span class="tot">Total Bill</span><span class="tot">${inr(t)}</span></div>
+  </div>
+  </div>`
+ },
+
+ confirm(){
+  const o=JSON.parse(sessionStorage.ss_last||'null');
+  if(!o){location.hash='#/';return ''}
+  return `<div class="ok">
+  <h2 style="border:0;margin:0">✅ Order Placed!</h2>
+  <p>Thank you, ${esc(o.name)}. The hotel has received your order.</p>
+  </div>
+  <div class="box">
+  <p>Order ID: <b>${esc(o.id)}</b><br>
+  Payment: ${esc(o.payment)}<br>
+  Status: ${esc(o.status)}<br>
+  Phone: ${esc(o.phone)}<br>
+  Address: ${esc(o.address)}${o.notes?'<br>Notes: '+esc(o.notes):''}</p>
+  ${o.items.map(i=>`<div class="row"><span>${esc(i.name)} × ${i.qty}</span><b>${inr(i.price*i.qty)}</b></div>`).join('')}
+  <hr>
+  <div class="row"><span class="tot">Total</span><span class="tot">${inr(o.total)}</span></div>
+  </div>
+  <a class="btn" href="#/myorders">Track My Order</a>
+  <a class="btn" href="#/menu">Order more</a>`
+ },
+
+ myorders(){
+  return `<h2>📦 Track Your Order</h2>
+  <div class="box">
+  <p>Enter your Order ID and registered mobile number to check your order status.</p>
+  <form id="lf" onsubmit="lookupOrder(event)">
+  <label>Order ID *</label>
+  <input name="id" required maxlength="40" placeholder="Example: SS-261219-ABC123">
+  <label>Mobile Number *</label>
+  <input name="phone" type="tel" inputmode="numeric" required placeholder="10-digit mobile">
+  <div id="le"></div>
+  <button class="btn" id="lb">Find My Order</button>
+  </form>
+  </div>
+  <div id="lookupResult"></div>`
+ }
+};
+
+async function place(e){
+ e.preventDefault();
+ const f=e.target,b=$('#pb');
+ b.disabled=true;b.textContent='Placing order…';
+ $('#fe').innerHTML='';
+
+ const d=Object.fromEntries(new FormData(f));
+ d.key=sessionStorage.ss_key;
+ d.items=Object.entries(cart).map(([id,qty])=>({id:+id,qty}));
+
+ try{
+  const r=await fetch('/api/orders',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(d)
+  }),j=await r.json();
+
+  if(!r.ok)throw new Error(j.error||'Could not place order');
+  sessionStorage.ss_last=JSON.stringify(j.order);
+  delete sessionStorage.ss_key;
+  cart={};save();
+  toast('Order placed successfully!');
+  location.hash='#/confirm'
+ }
+ catch(x){
+  $('#fe').innerHTML=`<div class="err">${esc(x.message==='Failed to fetch'?'Network problem. Please check your connection and try again.':x.message)}</div>`;
+  b.disabled=false;b.textContent='Try again'
+ }
+}
+
+async function lookupOrder(e){
+ e.preventDefault();
+ const f=e.target,b=$('#lb'),out=$('#lookupResult');
+ const d=Object.fromEntries(new FormData(f));
+
+ b.disabled=true;b.textContent='Searching…';
+ $('#le').innerHTML='';
+ out.innerHTML='';
+
+ try{
+  const r=await fetch('/api/orders/lookup',{
+   method:'POST',
+   headers:{'Content-Type':'application/json'},
+   body:JSON.stringify(d)
+  }),j=await r.json();
+
+  if(!r.ok)throw new Error(j.error||'Order not found');
+  const o=j.order;
+
+  out.innerHTML=`<div class="box">
+  <div class="ok"><b>✅ Order Found</b></div>
+  <h3>Order ID: ${esc(o.id)}</h3>
+  <p>Name: ${esc(o.name)}<br>
+  Mobile: ${esc(o.phone)}<br>
+  Payment: ${esc(o.payment)}<br>
+  <b>Status: ${esc(o.status)}</b></p>
+  ${o.items.map(i=>`<div class="row"><span>${esc(i.name)} × ${i.qty}</span><b>${inr(i.price*i.qty)}</b></div>`).join('')}
+  <hr>
+  <div class="row"><b>Total</b><b>${inr(o.total)}</b></div>
+  </div>`
+ }
+ catch(x){
+  $('#le').innerHTML=`<div class="err">${esc(x.message==='Failed to fetch'?'Network problem. Please try again.':x.message)}</div>`
+ }
+ finally{
+  b.disabled=false;
+  b.textContent='Find My Order'
+ }
+}
+
+function route(){
+ if(!D)return;
+ const h=(location.hash.slice(2)||'home').split('?')[0],v=views[h]||views.home;
+ app.innerHTML=v();
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+h));
+ if(!window.noscroll)scrollTo(0,0)
+}
+
+function foot(){
+ const s=S(),w=(s.whatsapp||'').replace(/\D/g,'');
+ $('#foot').innerHTML=`<b>SHANTI SAGAR HOTEL</b><br>
+ ${esc(s.address)}${s.phone?'<br>📞 '+esc(s.phone):''}${s.hours?'<br>🕒 '+esc(s.hours):''}<br>
+ <small>© ${new Date().getFullYear()} Shanti Sagar Hotel. All rights reserved.</small>`;
+ if(w){
+  const a=$('#waf');
+  a.href='https://wa.me/'+(w.length===10?'91'+w:w)+'?text='+encodeURIComponent('Hello Shanti Sagar Hotel, I would like to place an order.');
+  a.style.display='flex'
+ }
+}
+
+async function load(){
+ try{
+  D=await (await fetch('/api/menu')).json();
+  clean();foot();route()
+ }catch{
+  app.innerHTML='<div class="err">Could not load the menu. <button class="btn sm" onclick="location.reload()">Retry</button></div>'
+ }
+}
+
+addEventListener('hashchange',route);
+save();
+load();
+
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('/sw.js'));
+</script>
+</body>
+</html>

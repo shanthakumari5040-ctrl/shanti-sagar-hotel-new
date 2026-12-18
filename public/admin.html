@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Owner Dashboard – Shanti Sagar Hotel</title><link rel="icon" href="/icon.svg">
+<style>
+:root{--m:#741326;--cr:#fffaf2;--cr2:#f4e8d7;--gold:#d7b36a}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:linear-gradient(180deg,#fffaf2,#fbf3e8);color:#281b1b}
+header{background:linear-gradient(120deg,#3d0712,#741326);color:#fff;padding:14px 18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid var(--gold);box-shadow:0 5px 18px #0002}header b{flex:1;font-size:1.05rem}
+.tabs{display:flex;gap:8px;padding:14px 18px;overflow-x:auto}.tabs button{border:1px solid var(--gold);background:#fff;color:var(--m);border-radius:999px;padding:9px 16px;cursor:pointer;white-space:nowrap;font-weight:700}.tabs button.on{background:var(--m);color:#fff;border-color:var(--m)}
+main{max-width:1080px;margin:auto;padding:0 16px 44px}.box{background:#fff;border:1px solid #eee1d0;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 10px 28px #4a172012}
+.btn{background:linear-gradient(135deg,#741326,#9b2036);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer;font-weight:700}.btn.g{background:#777}.btn.r{background:#b00020}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #ddcdb6;border-radius:11px;font:inherit;margin:3px 0 8px;background:#fffdf9}label{font-size:.85rem;font-weight:bold}
+.row{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.err{background:#fde8ea;color:#b00020;padding:8px;border-radius:8px;margin:8px 0}.tag{background:var(--cr2);padding:2px 8px;border-radius:10px;font-size:.8rem}.muted{color:#777;font-size:.85rem}
+.thumb{width:100%;height:130px;object-fit:cover;border-radius:12px;background:var(--cr2)}
+#login{max-width:340px;margin:60px auto}
+</style></head><body>
+<div id="login" class="box" style="display:none"><h2 style="margin-top:0;color:var(--m)">Owner Login</h2><form onsubmit="login(event)"><label>Username</label><input name="user" autocomplete="username" required><label>Password</label><input name="password" type="password" autocomplete="current-password" required><div id="le"></div><button class="btn" style="width:100%">Log in</button></form></div>
+<div id="dash" style="display:none"><header><b>Shanti Sagar Hotel – Owner Dashboard</b><a href="/" style="color:#fff">View site</a><button class="btn g" onclick="logout()">Log out</button></header>
+<div class="tabs" id="tabs"></div><main id="v"></main></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr=n=>'₹'+(+n).toLocaleString('en-IN',{maximumFractionDigits:2});let tab='orders',M=null,timer;
+async function api(p,o={}){const r=await fetch('/api/admin/'+p,{credentials:'same-origin',...o,headers:{'Content-Type':'application/json',...(o.headers||{})},body:o.body&&typeof o.body!=='string'&&!(o.body instanceof Blob)?JSON.stringify(o.body):o.body});
+ const j=await r.json().catch(()=>({}));if(r.status===401&&p!=='login'){show(false);throw new Error(j.error)}if(!r.ok)throw new Error(j.error||'Error');return j}
+const J=(m,b)=>({method:m,body:b});
+function show(on){$('#login').style.display=on?'none':'block';$('#dash').style.display=on?'block':'none';clearInterval(timer)}
+async function login(e){e.preventDefault();try{await fetch('/api/admin/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))}).then(async r=>{if(!r.ok)throw new Error((await r.json()).error)});start()}catch(x){$('#le').innerHTML=`<div class="err">${esc(x.message)}</div>`}}
+async function logout(){await api('logout',{method:'POST'}).catch(()=>{});show(false)}
+async function start(){try{await api('me');show(true);tabs();go('orders')}catch{show(false)}}
+function tabs(){$('#tabs').innerHTML=[['orders','Orders'],['products','Food Items'],['cats','Categories'],['settings','Hotel Info']].map(([k,t])=>`<button id="t-${k}" onclick="go('${k}')">${t}</button>`).join('')}
+async function go(t){tab=t;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.id==='t-'+t));clearInterval(timer);$('#v').innerHTML='Loading…';
+ try{if(t!=='orders')M=await api('menu');await V[t]();if(t==='orders')timer=setInterval(V.orders,30000)}catch(x){if(x.message!=='Please log in')$('#v').innerHTML=`<div class="err">${esc(x.message)}</div>`}}
+const fail=x=>alert(x.message);
+const V={
+async orders(){const{orders,statuses}=await api('orders');$('#v').innerHTML=`<p class="muted">${orders.length} order(s) · refreshes every 30 s</p>`+(orders.map(o=>`<div class="box"><div class="row"><b>${esc(o.id)}</b><span class="muted">${new Date(o.created).toLocaleString('en-IN')}</span></div>
+ <p><b>${esc(o.name)}</b> · <a href="tel:${esc(o.phone)}">${esc(o.phone)}</a><br>${esc(o.address)}${o.notes?'<br><i>Note: '+esc(o.notes)+'</i>':''}</p>
+ ${o.items.map(i=>`<div>${esc(i.name)} × ${i.qty} <span class="muted">(${inr(i.price)} each)</span></div>`).join('')}
+ <div class="row" style="margin-top:8px"><b>Total ${inr(o.total)}</b><span class="tag">${esc(o.payment)}</span><select style="width:auto" onchange="setSt('${o.id}',this.value)">${statuses.map(s=>`<option ${s===o.status?'selected':''}>${s}</option>`).join('')}</select></div></div>`).join('')||'<div class="box">No orders yet.</div>')},
+async products(){const c=M.categories,opts=(s)=>c.map(x=>`<option value="${x.id}" ${x.id==s?'selected':''}>${esc(x.name)}</option>`).join('');
+ const form=(p,id)=>`<div class="box" id="p${id}"><img class="thumb" id="im${id}" src="${esc(p.image)}" onerror="this.removeAttribute('src')" alt=""><label>Name</label><input id="n${id}" value="${esc(p.name)}"><label>Description</label><input id="d${id}" value="${esc(p.description)}">
+ <div class="row"><div style="flex:1"><label>Price (₹)</label><input id="pr${id}" type="number" min="0" step="0.5" value="${p.price}"></div><div style="flex:1"><label>Category</label><select id="c${id}">${opts(p.category_id)}</select></div></div>
+ <label>Photo (upload or paste https link)</label><input id="i${id}" value="${esc(p.image)}" placeholder="https://..."><input type="file" accept="image/jpeg,image/png,image/webp" onchange="upl(this,'${id}')">
+ <label><input type="checkbox" id="a${id}" style="width:auto" ${p.available?'checked':''}> Available for ordering</label><div class="row"><button class="btn" onclick="saveP('${id}')">${id==='new'?'Add item':'Save'}</button>${id==='new'?'':`<button class="btn r" onclick="delP(${id})">Delete</button>`}</div></div>`;
+ $('#v').innerHTML=`<p class="muted">Items with price ₹0 cannot be ordered. Set real prices below.</p><h3>Add new item</h3>${form({name:'',description:'',price:0,image:'',category_id:c[0]?.id,available:1},'new')}<h3>All items</h3><div class="grid">${M.products.map(p=>form(p,p.id)).join('')}</div>`},
+async cats(){$('#v').innerHTML=`<div class="box"><label>New category</label><div class="row"><input id="nc" style="flex:1"><button class="btn" onclick="addC()">Add</button></div></div>`+M.categories.map(c=>`<div class="box row"><input id="ce${c.id}" value="${esc(c.name)}" style="flex:1;margin:0"><button class="btn" onclick="renC(${c.id})">Rename</button><button class="btn r" onclick="delC(${c.id})">Delete</button></div>`).join('')},
+async settings(){const s=M.settings,f=(k,l,ph='')=>`<label>${l}</label><input id="s_${k}" value="${esc(s[k])}" placeholder="${ph}">`;
+ $('#v').innerHTML=`<div class="box">${f('phone','Phone number','e.g. 9876543210')}${f('whatsapp','WhatsApp number (with country code, e.g. 919876543210)')}${f('email','Email')}${f('address','Hotel address')}${f('hours','Opening hours','e.g. 8 AM – 11 PM')}
+ ${f('map_embed','Google Maps embed link','https://www.google.com/maps/embed?pb=...')}<p class="muted">Google Maps → Share → Embed a map → copy only the src="..." link.</p><button class="btn" onclick="saveS()">Save</button></div>`}};
+async function setSt(id,status){try{await api(`orders/${id}/status`,J('PUT',{status}))}catch(x){fail(x)}}
+const reload=()=>go(tab);
+async function upl(inp,id){const f=inp.files[0];if(!f)return;try{const j=await api('upload',{method:'POST',body:f,headers:{'Content-Type':f.type}});$('#i'+id).value=j.url;$('#im'+id).src=j.url}catch(x){fail(x)}}
+async function saveP(id){const b={name:$('#n'+id).value,description:$('#d'+id).value,price:$('#pr'+id).value,category_id:$('#c'+id).value,image:$('#i'+id).value,available:$('#a'+id).checked};
+ try{await api(id==='new'?'products':'products/'+id,J(id==='new'?'POST':'PUT',b));reload()}catch(x){fail(x)}}
+async function delP(id){if(confirm('Delete this item permanently? (Tip: untick "Available" to hide it instead.)'))try{await api('products/'+id,{method:'DELETE'});reload()}catch(x){fail(x)}}
+async function addC(){try{await api('categories',J('POST',{name:$('#nc').value}));reload()}catch(x){fail(x)}}
+async function renC(id){try{await api('categories/'+id,J('PUT',{name:$('#ce'+id).value}));reload()}catch(x){fail(x)}}
+async function delC(id){if(confirm('Delete this category?'))try{await api('categories/'+id,{method:'DELETE'});reload()}catch(x){fail(x)}}
+async function saveS(){const b={};['phone','whatsapp','email','address','hours','map_embed'].forEach(k=>b[k]=$('#s_'+k).value);try{await api('settings',J('PUT',b));alert('Saved');}catch(x){fail(x)}}
+start();
+</script></body></html>
